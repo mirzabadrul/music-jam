@@ -7,6 +7,7 @@ export interface RoomMetadata {
 export interface Playback {
     videoId: string | null;
     title: string;
+    thumbnail?: string;
     addedBy: string;
     isPlaying: boolean;
     currentTime: number;
