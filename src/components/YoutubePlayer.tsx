@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState, useCallback } from "react";
+import React, { useEffect, useId, useRef, useState, useCallback } from "react";
 import {
   Play,
   Pause,
@@ -84,7 +84,7 @@ export default function YouTubePlayer({
   onSkip,
   onTrackEnded,
 }: YouTubePlayerProps) {
-  const containerId = useRef(`yt-player-${Math.random().toString(36).slice(2, 9)}`).current;
+  const containerId = `yt-player-${useId()}`;
   const playerRef = useRef<YTPlayerInstance | null>(null);
   const loadedVideoIdRef = useRef<string | null>(null);
   const isApplyingRemoteRef = useRef(false);
@@ -132,10 +132,12 @@ export default function YouTubePlayer({
     const YT = window.YT;
     if (!YT?.Player) return;
 
+    const initialVideoId = playbackRef.current?.videoId;
+
     const instance = new YT.Player(containerId, {
       height: "100%",
       width: "100%",
-      videoId: playbackRef.current?.videoId || undefined,
+      ...(initialVideoId ? { videoId: initialVideoId } : {}),
       playerVars: {
         autoplay: 0,
         controls: 0,

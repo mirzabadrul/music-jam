@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, useCallback, useMemo } from "react";
+import React, { Suspense, useEffect, useState, useCallback, useMemo } from "react";
 import { useParams, useRouter } from "next/navigation";
 import {
   ref,
@@ -34,7 +34,7 @@ import type {
 const NAME_STORAGE_KEY = "yt_jam_display_name";
 const USER_ID_STORAGE_KEY = "yt_jam_user_id";
 
-export default function JamRoomPage() {
+function JamRoom() {
   const params = useParams<{ roomId: string }>();
   const router = useRouter();
   const roomId = (params?.roomId || "").toUpperCase();
@@ -384,5 +384,19 @@ export default function JamRoomPage() {
         </aside>
       </main>
     </div>
+  );
+}
+
+export default function JamRoomPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-zinc-950 text-zinc-400 flex items-center justify-center">
+          Loading room...
+        </div>
+      }
+    >
+      <JamRoom />
+    </Suspense>
   );
 }
