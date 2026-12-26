@@ -18,6 +18,7 @@ export interface QueueItem {
     id: string;
     videoId: string;
     title: string;
+    thumbnail: string;
     addedBy: string;
     addedByName: string;
     addedAt: number;
